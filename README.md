@@ -70,8 +70,8 @@ fundacoes-apoio/
 ### 1. Clone o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd fundacoes-apoio
+git clone <https://github.com/PedroH1884/FundacoesApoio.git>
+cd FundacoesApoio
 ```
 
 ### 2. Inicie a aplicação
@@ -104,16 +104,14 @@ As configurações padrão permitem executar o projeto sem criar um arquivo `.en
 
 O projeto utiliza **SQLite** para armazenar os registros. O banco e as tabelas são criados automaticamente na primeira execução, no caminho padrão `data/fundacoes.db`.
 
-**Deixei como padrão alguns dados ja prontos para facilitar nos testes de pesquisa, edição e busca. Caso não sejam necessarios, basta apenas fazer essa alteração:**
-
-**É a variável `SEED_EXEMPLOS` que controla o carregamento inicial de fundações de exemplo. Para iniciar sem esses registros, defina `SEED_EXEMPLOS=false` antes da primeira execução.**
+O projeto inclui alguns registros de exemplo para facilitar os testes de pesquisa, edição e exclusão. Caso queira iniciar sem esses registros, defina a variável `SEED_EXEMPLOS=false` no arquivo `.env` antes da primeira execução.
 
 ---
 
 ## Funcionalidades
 
 - Cadastro de fundações com nome, CNPJ, e-mail, telefone e instituição apoiada.
-- Consulta de fundações pelo CNPJ.
+- Consulta de fundações pelo CNPJ, com exibição dos dados encontrados ou da mensagem "Fundação não encontrada".
 - Listagem paginada dos registros.
 - Edição e exclusão de cadastros.
 - Validação dos dados e prevenção de CNPJ duplicado.
