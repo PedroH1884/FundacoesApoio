@@ -1,10 +1,44 @@
 [
-  {"nome": "Fundação Aurora de Apoio à Pesquisa", "cnpj": "45.123.789/0001-06", "email": "contato@aurora.org.br", "telefone": "(31) 3555-0101", "instituicao": "UFMG"},
-  {"nome": "Fundação Horizonte de Desenvolvimento Científico", "cnpj": "45.123.790/0001-30", "email": "atendimento@horizonte.org.br", "telefone": "(21) 98765-4321", "instituicao": "UFRJ"},
-  {"nome": "Fundação Girassol de Ensino e Extensão", "cnpj": "45.123.791/0001-85", "email": "girassol@girassol.org.br", "telefone": "(51) 3222-0202", "instituicao": "UFRGS"},
-  {"nome": "Fundação Rio Claro de Inovação", "cnpj": "45.123.792/0001-20", "email": "inovacao@rioclaro.org.br", "telefone": "(61) 99876-1234", "instituicao": "UnB"},
-  {"nome": "Fundação Cerrado de Apoio Institucional", "cnpj": "45.123.793/0001-74", "email": "cerrado@cerrado.org.br", "telefone": "(62) 3333-0303", "instituicao": "IFG"},
-  {"nome": "Fundação Litoral de Tecnologia e Pesquisa", "cnpj": "45.123.794/0001-19", "email": "litoral@litoral.org.br", "telefone": "(48) 3444-0404", "instituicao": "UFSC"},
-  {"nome": "Fundação Sertão Vivo de Apoio Acadêmico", "cnpj": "45.123.795/0001-63", "email": "sertaovivo@sertaovivo.org.br", "telefone": "(81) 3333-0505", "instituicao": "UFPE"},
-  {"nome": "Fundação Amazônia de Inovação e Ensino", "cnpj": "45.123.796/0001-08", "email": "contato@amazoniainovacao.org.br", "telefone": "(92) 99123-4567", "instituicao": "UFAM"}
+  {
+    "nome": "Fundação Aurora de Apoio à Pesquisa",
+    "cnpj": "45.123.789/0001-06",
+    "email": "contatoaurora@gmail.com",
+    "telefone": "(31) 3555-0101",
+    "instituicao": "UFMG"
+  },
+  {
+    "nome": "Fundação Horizonte de Desenvolvimento Científico",
+    "cnpj": "45.123.790/0001-30",
+    "email": "atendimentohorizonte@gmail.com",
+    "telefone": "(21) 98765-4321",
+    "instituicao": "UFRJ"
+  },
+  {
+    "nome": "Fundação Rio Claro de Inovação",
+    "cnpj": "45.123.792/0001-20",
+    "email": "inovacaorioclaro@gmail.com",
+    "telefone": "(61) 99876-1234",
+    "instituicao": "UnB"
+  },
+  {
+    "nome": "Fundação Litoral de Tecnologia e Pesquisa",
+    "cnpj": "45.123.794/0001-19",
+    "email": "contatolitoral@gmail.com",
+    "telefone": "(48) 3444-0404",
+    "instituicao": "UFSC"
+  },
+  {
+    "nome": "Fundação Sertão Vivo de Apoio Acadêmico",
+    "cnpj": "45.123.795/0001-63",
+    "email": "sertaovivo@gmail.com",
+    "telefone": "(81) 3333-0505",
+    "instituicao": "UFPE"
+  },
+  {
+    "nome": "Fundação Amazônia de Inovação e Ensino",
+    "cnpj": "45.123.796/0001-08",
+    "email": "contatoamazonia@gmail.com",
+    "telefone": "(92) 99123-4567",
+    "instituicao": "UFAM"
+  }
 ]
