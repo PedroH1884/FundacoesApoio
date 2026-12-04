@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Cadastro, consulta por CNPJ, alteração e exclusão de Fundações de Apoio às instituições federais de ensino.">
+  <title>Fundações de Apoio – Cadastro</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/SourceSans3-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/fonts/Bitter-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__conteudo">
+      <img class="topo__marca" src="/favicon.svg" alt="" width="44" height="44">
+      <div class="topo__texto">
+        <h1 class="topo__titulo">Fundações de Apoio</h1>
+        <p class="topo__descricao">Cadastro das fundações que apoiam instituições federais de ensino.</p>
+      </div>
+      <p class="topo__contagem" id="contagem" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <section class="ficha ficha--formulario" aria-labelledby="titulo-formulario">
+      <div class="ficha__aba"><h2 id="titulo-formulario">Cadastrar fundação</h2></div>
+
+      <form id="formulario-fundacao" class="formulario" novalidate>
+        <p class="ficha__nota">Todos os campos são obrigatórios.</p>
+
+        <div class="campo" data-campo="nome">
+          <label for="campo-nome">Nome da fundação</label>
+          <input id="campo-nome" name="nome" type="text" autocomplete="organization" maxlength="150"
+                 aria-describedby="erro-nome">
+          <p class="campo__erro" id="erro-nome" hidden></p>
+        </div>
+
+        <div class="campo" data-campo="cnpj">
+          <label for="campo-cnpj">CNPJ</label>
+          <div class="campo__linha">
+            <input id="campo-cnpj" name="cnpj" type="text" inputmode="text" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" maxlength="18" placeholder="00.000.000/0000-00"
+                   aria-describedby="ajuda-cnpj erro-cnpj">
+            <button type="button" class="botao botao--secundario" id="botao-consultar-cnpj">Buscar dados</button>
+          </div>
+          <p class="campo__ajuda" id="ajuda-cnpj">O botão preenche nome, e-mail e telefone com os dados da Receita Federal (via BrasilAPI).</p>
+          <p class="campo__erro" id="erro-cnpj" hidden></p>
+          <p class="campo__receita" id="situacao-receita" role="status" hidden></p>
+        </div>
+
+        <div class="campo" data-campo="email">
+          <label for="campo-email">E-mail</label>
+          <input id="campo-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"
+                 placeholder="contato@fundacao.org.br" aria-describedby="erro-email">
+          <p class="campo__erro" id="erro-email" hidden></p>
+        </div>
+
+        <div class="campo" data-campo="telefone">
+          <label for="campo-telefone">Telefone</label>
+          <input id="campo-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national"
+                 maxlength="15" placeholder="(31) 3409-4000" aria-describedby="erro-telefone">
+          <p class="campo__erro" id="erro-telefone" hidden></p>
+        </div>
+
+        <div class="campo" data-campo="instituicaoId">
+          <label for="campo-instituicao">Instituição apoiada</label>
+          <select id="campo-instituicao" name="instituicaoId" aria-describedby="erro-instituicaoId">
+            <option value="">Carregando instituições…</option>
+          </select>
+          <p class="campo__erro" id="erro-instituicaoId" hidden></p>
+        </div>
+
+        <div class="formulario__acoes">
+          <button type="submit" class="botao botao--primario" id="botao-salvar">Cadastrar fundação</button>
+          <button type="button" class="botao botao--texto" id="botao-cancelar" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="coluna">
+      <section class="ficha ficha--consulta" aria-labelledby="titulo-consulta">
+        <div class="ficha__aba"><h2 id="titulo-consulta">Consultar por CNPJ</h2></div>
+        <p class="ficha__nota">Informe o CNPJ completo, com ou sem pontuação, para abrir a ficha da fundação.</p>
+        <form id="formulario-consulta" class="consulta__formulario" novalidate>
+          <label class="sr-only" for="campo-busca">CNPJ da fundação</label>
+          <input id="campo-busca" name="busca" type="text" inputmode="text" autocomplete="off"
+                 autocapitalize="characters" spellcheck="false" maxlength="18" placeholder="00.000.000/0000-00"
+                 aria-describedby="erro-busca">
+          <button type="submit" class="botao botao--primario">Pesquisar</button>
+        </form>
+        <p class="campo__erro" id="erro-busca" hidden></p>
+        <div class="consulta__resultado" id="resultado-consulta" aria-live="polite"></div>
+      </section>
+
+      <section class="ficha ficha--registros" aria-labelledby="titulo-registros">
+        <div class="ficha__aba"><h2 id="titulo-registros">Fundações cadastradas</h2></div>
+        <p class="vazio" id="estado-lista" hidden></p>
+        <ul class="registros__lista" id="lista-registros" hidden></ul>
+        <nav class="paginacao" id="paginacao" aria-label="Paginação da lista" hidden>
+          <button type="button" class="botao botao--secundario" id="pagina-anterior">Anterior</button>
+          <p class="paginacao__posicao" id="pagina-atual" aria-live="polite"></p>
+          <button type="button" class="botao botao--secundario" id="pagina-seguinte">Próxima</button>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <div class="avisos" id="avisos" role="region" aria-label="Avisos"></div>
+
+  <dialog class="dialogo" id="dialogo-confirmacao" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <div class="dialogo__acoes">
+        <button type="submit" value="cancelar" class="botao botao--secundario" id="dialogo-cancelar"></button>
+        <button type="submit" value="confirmar" class="botao botao--perigo-solido" id="dialogo-confirmar"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="modelo-ficha">
+    <article class="resultado">
+      <header class="resultado__cabecalho">
+        <p class="chip" data-campo="sigla"></p>
+        <h3 class="resultado__nome" data-campo="nome"></h3>
+        <p class="carimbo"><span class="sr-only">CNPJ </span><span data-campo="cnpj"></span></p>
+      </header>
+      <dl class="resultado__dados">
+        <div><dt>E-mail</dt><dd data-campo="email"></dd></div>
+        <div><dt>Telefone</dt><dd data-campo="telefone"></dd></div>
+        <div><dt>Instituição apoiada</dt><dd data-campo="instituicao"></dd></div>
+        <div><dt>Cadastrada em</dt><dd data-campo="criadoEm"></dd></div>
+        <div><dt>Última alteração</dt><dd data-campo="atualizadoEm"></dd></div>
+      </dl>
+      <div class="resultado__acoes">
+        <button type="button" class="botao botao--secundario" data-acao="editar">Editar</button>
+        <button type="button" class="botao botao--secundario botao--perigo" data-acao="excluir">Excluir</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="modelo-nao-encontrada">
+    <div class="vazio vazio--aviso" role="status">
+      <p class="vazio__titulo">Fundação não encontrada</p>
+      <p class="vazio__texto">Confira o CNPJ digitado ou cadastre a fundação no formulário.</p>
+    </div>
+  </template>
+
+  <template id="modelo-registro">
+    <li class="registro">
+      <div class="registro__identificacao">
+        <p class="registro__nome" data-campo="nome"></p>
+        <p class="registro__contato" data-campo="email"></p>
+        <p class="registro__contato" data-campo="telefone"></p>
+      </div>
+      <div class="registro__dados">
+        <p class="registro__cnpj"><span class="sr-only">CNPJ </span><span data-campo="cnpj"></span></p>
+        <p class="registro__instituicao"><span class="chip" data-campo="sigla"></span><span class="registro__instituicao-nome" data-campo="instituicaoNome"></span></p>
+      </div>
+      <div class="registro__acoes">
+        <button type="button" class="botao botao--texto" data-acao="editar">Editar</button>
+        <button type="button" class="botao botao--texto botao--perigo" data-acao="excluir">Excluir</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

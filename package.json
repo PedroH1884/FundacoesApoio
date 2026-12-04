@@ -1,0 +1,15 @@
+{
+  "name": "fundacoes-apoio",
+  "version": "1.0.0",
+  "description": "Cadastro de Fundações de Apoio às IFES: Node.js puro (sem frameworks), orientado a objetos, com SQLite.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/main.js",
+    "dev": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env --watch src/main.js"
+  }
+}
